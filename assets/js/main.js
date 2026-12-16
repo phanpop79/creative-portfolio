@@ -533,25 +533,56 @@ function initCostEstimator() {
   }
 }
 
-// 7. Contact Form Handling
+// 7. Contact Form Handling (Direct to Gmail via FormSubmit AJAX)
 function initContactForm() {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
 
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
 
+    const name = document.getElementById('contactName')?.value.trim() || '';
+    const email = document.getElementById('contactEmail')?.value.trim() || '';
+    const serviceEl = document.getElementById('contactService');
+    const service = serviceEl ? serviceEl.options[serviceEl.selectedIndex].text : '';
+    const message = document.getElementById('contactMessage')?.value.trim() || '';
+
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Message...';
 
-    setTimeout(() => {
-      showToast('Thank you! Your project inquiry has been sent successfully. I will get back to you within 24 hours.', 'success');
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/sackeyferdinand79@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          service,
+          message,
+          _subject: `New Portfolio Inquiry from ${name} (${service})`,
+          _replyto: email,
+          _captcha: 'false'
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok || (data.success !== true && data.success !== 'true')) {
+        throw new Error(data.message || 'Unable to send inquiry right now.');
+      }
+
+      showToast('Thank you! Your project inquiry has been sent to my Gmail. I will reply within 24 hours.', 'success');
       contactForm.reset();
+    } catch (error) {
+      showToast('Could not send automatically. Please try again or email sackeyferdinand79@gmail.com directly.', 'error');
+    } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
-    }, 1200);
+    }
   });
 }
 
@@ -620,7 +651,10 @@ function showToast(message, type = 'success') {
     document.body.appendChild(toast);
   }
 
-  toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+  toast.style.background = type === 'error' ? '#ef4444' : '#10b981';
+  const iconClass = type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle';
+  toast.innerHTML = `<i class="fas ${iconClass}"></i><span></span>`;
+  toast.querySelector('span').textContent = message;
   toast.style.opacity = '1';
   toast.style.transform = 'translateY(0)';
 
