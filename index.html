@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferdinand Annan Sackey | Graphic Designer, Web Designer & Photographer</title>
+  
+  <!-- Meta description -->
+  <meta name="description" content="Portfolio of Ferdinand Annan Sackey - Hybrid creative combining Graphic Design, Web Development, UI/UX Design, and Photography (Sackeys Lens).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="nav-logo">
+        <span>FERDINAND</span><span class="logo-dot"></span>
+      </a>
+
+      <!-- Menu Links -->
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Journey</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#estimator" class="nav-link">Estimator</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        
+        <!-- Global Country / Currency Dropdown -->
+        <div class="currency-selector-wrap" title="Select your country currency">
+          <i class="fas fa-globe-africa currency-globe-icon"></i>
+          <select id="currencySelectNav" class="currency-select" aria-label="Select Country Currency">
+            <option value="GHS">🇬🇭 GHS (GH₵)</option>
+            <option value="USD">🇺🇸 USD ($)</option>
+            <option value="GBP">🇬🇧 GBP (£)</option>
+            <option value="EUR">🇪🇺 EUR (€)</option>
+            <option value="NGN">🇳🇬 NGN (₦)</option>
+            <option value="CAD">🇨🇦 CAD (CA$)</option>
+            <option value="AUD">🇦🇺 AUD (A$)</option>
+            <option value="ZAR">🇿🇦 ZAR (R)</option>
+            <option value="KES">🇰🇪 KES (KSh)</option>
+            <option value="AED">🇦🇪 AED (AED)</option>
+          </select>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+          <i class="fas fa-sun"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">LET'S TALK</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="container hero-grid">
+      
+      <!-- Left Content -->
+      <div>
+        <div class="hero-badge">
+          <span class="status-indicator"></span>
+          <span>Available for Freelance & Contract Projects</span>
+        </div>
+
+        <h1 class="hero-title">
+          Ferdinand Annan Sackey <br>
+          <span class="gradient-text hero-typing-wrap" id="typewriterText">Graphic Designer</span>
+        </h1>
+
+        <p class="hero-desc">
+          Hello! I'm <strong>Ferdinand Annan Sackey</strong>, a hybrid creative with a passion for visual storytelling and technological innovation. Crafting compelling digital experiences across <strong>Graphic Design</strong>, <strong>Web Development</strong>, <strong>UI/UX Design</strong>, and <strong>Photography</strong>.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-primary">
+            <span>EXPLORE WORK</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#about" class="btn btn-outline">
+            <i class="fas fa-user"></i>
+            <span>ABOUT ME</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>5+</h4>
+            <p>Years Experience</p>
+          </div>
+          <div class="stat-item">
+            <h4>B.Tech</h4>
+            <p>Computer Science</p>
+          </div>
+          <div class="stat-item">
+            <h4>CEO</h4>
+            <p>Sackeys Lens</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Card -->
+      <div class="hero-visual">
+        <div class="hero-profile-card">
+          
+          <div class="hero-avatar-wrap">
+            <img src="./assets/images/hero/hero-img.jpg" alt="Ferdinand Annan Sackey">
+          </div>
+
+          <div class="disciplines-pills">
+            <div class="pill-item">
+              <span class="pill-dot dot-photo"></span>
+              <span>Photography</span>
+            </div>
+            <div class="pill-item">
+              <span class="pill-dot dot-graphic"></span>
+              <span>Graphic Design</span>
+            </div>
+            <div class="pill-item">
+              <span class="pill-dot dot-uiux"></span>
+              <span>UI/UX Design</span>
+            </div>
+            <div class="pill-item">
+              <span class="pill-dot dot-wp"></span>
+              <span>Web Dev & Software</span>
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-top-right">
+            <i class="fas fa-camera text-pink" style="color: var(--accent-photo);"></i>
+            <span>Sackeys Lens &bull; CEO</span>
+          </div>
+
+          <div class="floating-badge badge-bottom-left">
+            <i class="fab fa-figma" style="color: var(--accent-uiux);"></i>
+            <span>Figma & Adobe Suite</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Who I Am</span>
+        <h2 class="section-title">About Ferdinand Annan Sackey</h2>
+        <p class="section-subtitle">A hybrid creative blending artistic vision with technical engineering to craft intuitive digital experiences.</p>
+      </div>
+
+      <div class="about-grid">
+        
+        <!-- Bio Card -->
+        <div class="about-bio-card">
+          <div>
+            <div class="about-badge">
+              <i class="fas fa-bolt"></i>
+              <span>Hybrid Creative & Technologist</span>
+            </div>
+            
+            <h3 class="about-title">Bridging Artistic Flair with Technical Expertise</h3>
+            
+            <p class="about-text">
+              Hello! I'm <strong>Ferdinand Annan Sackey</strong>, a hybrid creative with a passion for visual storytelling and technological innovation. As a graphic designer and software engineer, I combine my artistic flair with technical expertise to craft compelling digital experiences.
+            </p>
+            
+            <p class="about-text">
+              With skills in <strong>UI/UX design</strong>, <strong>web development</strong>, and <strong>software engineering</strong>, I create intuitive, user-friendly and visually stunning solutions that drive engagement and results. Whether it’s designing brand identities, building responsive websites, or developing custom applications, I’m driven by a curiosity for new technologies and a passion for creative problem-solving.
+            </p>
+          </div>
+
+          <!-- Quick Contact Bar -->
+          <div class="about-quick-contact">
+            <div class="quick-contact-item">
+              <div class="quick-contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="quick-contact-meta">
+                <span>Call / WhatsApp</span>
+                <a href="tel:0271245948">027 124 5948 / 053 182 2502</a>
+              </div>
+            </div>
+
+            <div class="quick-contact-item">
+              <div class="quick-contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="quick-contact-meta">
+                <span>Email Address</span>
+                <a href="mailto:sackeyferdinand79@gmail.com">sackeyferdinand79@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="quick-contact-item">
+              <div class="quick-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="quick-contact-meta">
+                <span>Location</span>
+                <p>Accra Odorkor Alpina Street</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Languages & Hobbies -->
+        <div class="about-side-col">
+          
+          <!-- Languages Card -->
+          <div class="side-card">
+            <div class="side-card-header">
+              <i class="fas fa-language"></i>
+              <h3>Languages</h3>
+            </div>
+            
+            <div class="language-list">
+              <div class="language-item">
+                <div class="language-header">
+                  <span>English & Fantse</span>
+                  <span class="language-percentage">85%</span>
+                </div>
+                <div class="language-track">
+                  <div class="language-bar" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <div class="language-item">
+                <div class="language-header">
+                  <span>Ga</span>
+                  <span class="language-percentage">45%</span>
+                </div>
+                <div class="language-track">
+                  <div class="language-bar" style="width: 45%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hobbies & Passions Card -->
+          <div class="side-card">
+            <div class="side-card-header">
+              <i class="fas fa-heart"></i>
+              <h3>Hobbies & Interests</h3>
+            </div>
+
+            <div class="hobbies-grid">
+              <div class="hobby-chip">
+                <i class="fas fa-music"></i>
+                <span>Piano</span>
+              </div>
+              <div class="hobby-chip">
+                <i class="fas fa-paint-brush"></i>
+                <span>Graphic Design</span>
+              </div>
+              <div class="hobby-chip">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Mobile & Web Design</span>
+              </div>
+              <div class="hobby-chip">
+                <i class="fas fa-camera"></i>
+                <span>Photography</span>
+              </div>
+              <div class="hobby-chip">
+                <i class="fas fa-microphone-alt"></i>
+                <span>Singing</span>
+              </div>
+              <div class="hobby-chip">
+                <i class="fas fa-futbol"></i>
+                <span>Soccer</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Career & Education Journey Section -->
+  <section id="experience" class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Career & Academia</span>
+        <h2 class="section-title">Work Experience & Education</h2>
+        <p class="section-subtitle">Track record across professional creative studios, software internships, leadership, and higher education.</p>
+      </div>
+
+      <div class="journey-grid">
+        
+        <!-- Left Column: Work Experience -->
+        <div class="journey-column">
+          <div class="column-header">
+            <div class="column-header-icon icon-work"><i class="fas fa-briefcase"></i></div>
+            <div>
+              <h3>Work Experience</h3>
+              <p style="font-size: 12px; color: var(--text-muted);">Professional roles & internships</p>
+            </div>
+          </div>
+
+          <div class="timeline">
+            
+            <!-- Experience 1: Photographer (Sackeys Lens) -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-photo);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Photographer & C.E.O</div>
+                <span class="timeline-period current">2022 - Present</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-building"></i> Sackeys Lens &bull; Accra, Odorkor
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                Founder and Lead Photographer. Directing commercial photoshoots, portrait sessions, brand visuals, lighting setups, and advanced color grading.
+              </p>
+            </div>
+
+            <!-- Experience 2: Qliq Integration Ltd -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-uiux);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Internship - UI/UX & Graphic Designer</div>
+                <span class="timeline-period">April, 2025 - October, 2025</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-building"></i> Qliq Integration Ltd &bull; Takoradi, Blue Water Anaji
+              </div>
+              
+              <div class="timeline-subrole"><i class="fas fa-mobile-alt" style="color: var(--accent-uiux); margin-right: 6px;"></i> Roles as UI/UX:</div>
+              <ul class="timeline-list">
+                <li><i class="fas fa-check-circle"></i> Assisted in designing UI for both Web and Mobile App using Figma.</li>
+                <li><i class="fas fa-check-circle"></i> Designed responsive web and mobile app interface using Figma.</li>
+              </ul>
+
+              <div class="timeline-subrole" style="margin-top: 10px;"><i class="fas fa-pen-nib" style="color: var(--accent-graphic); margin-right: 6px;"></i> Roles as Graphic Designer:</div>
+              <ul class="timeline-list">
+                <li><i class="fas fa-check-circle"></i> Assisted in designing social media posts, flyers and promotional materials.</li>
+                <li><i class="fas fa-check-circle"></i> Edited images and graphics using Adobe Photoshop and Illustrator.</li>
+              </ul>
+            </div>
+
+            <!-- Experience 3: NALO Solutions Ltd -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-uiux);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Internship - UI/UX</div>
+                <span class="timeline-period">August, 2024 - September, 2024</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-building"></i> NALO SOLUTIONS LTD &bull; Dansoman Police Station SSNIT FLAT
+              </div>
+              <ul class="timeline-list">
+                <li><i class="fas fa-check-circle"></i> Learned and applied UI/UX design principles and best practices.</li>
+                <li><i class="fas fa-check-circle"></i> Created simple wireframes and mockups under senior designer’s guidance.</li>
+              </ul>
+            </div>
+
+            <!-- Experience 4: Graphic Communication Group Ltd -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-wp);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Internship - Hardware Personnel</div>
+                <span class="timeline-period">October, 2023 - December, 2023</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-building"></i> Graphic Communication Group Ltd &bull; Adabraka
+              </div>
+              <ul class="timeline-list">
+                <li><i class="fas fa-check-circle"></i> Assisted in assembling, installing, and troubleshooting computer hardware.</li>
+                <li><i class="fas fa-check-circle"></i> Performed routine hardware maintenance across corporate systems.</li>
+              </ul>
+            </div>
+
+            <!-- Experience 5: Eugene Graphics & Multimedia -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-graphic);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Graphic Designer</div>
+                <span class="timeline-period">2020 - 2022</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-building"></i> Eugene Graphics & Multimedia &bull; East Legon
+              </div>
+              <ul class="timeline-list">
+                <li><i class="fas fa-check-circle"></i> Senior Graphic Designer designing brand identities and promotional collateral.</li>
+                <li><i class="fas fa-check-circle"></i> Junior Assistant Media Head managing media production workflows.</li>
+              </ul>
+            </div>
+
+            <!-- Experience 6: Teaching (Tactile International School) -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-photo);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Teaching</div>
+                <span class="timeline-period">2019 - 2020</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-school"></i> Tactile International School &bull; Odorkor
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                Pupil's teacher teaching English, Mathematics, and Information & Communication Technology (I.C.T).
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: My Education -->
+        <div class="journey-column">
+          <div class="column-header">
+            <div class="column-header-icon icon-edu"><i class="fas fa-graduation-cap"></i></div>
+            <div>
+              <h3>My Education</h3>
+              <p style="font-size: 12px; color: var(--text-muted);">Academic degrees & schooling</p>
+            </div>
+          </div>
+
+          <div class="timeline">
+            
+            <!-- Education 1: Takoradi Technical University -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-uiux);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">B.Tech in Computer Science</div>
+                <span class="timeline-period current">2022 - Present</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-university"></i> Takoradi Technical University
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                Bachelor of Technology in Computer Science. Core studies in software engineering, modern algorithms, web application development, and computational systems.
+              </p>
+            </div>
+
+            <!-- Education 2: Swedru Senior High School -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-graphic);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Senior High School</div>
+                <span class="timeline-period">2017 - 2019</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-school"></i> Swedru Senior High School
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                Senior High School diploma with a focus on analytical thinking, sciences, and mathematics.
+              </p>
+            </div>
+
+            <!-- Education 3: Lamb Of God Academy -->
+            <div class="timeline-card">
+              <div class="timeline-dot" style="background: var(--accent-wp);"></div>
+              <div class="timeline-top">
+                <div class="timeline-role">Junior High School</div>
+                <span class="timeline-period">2014 - 2016</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fas fa-school"></i> Lamb Of God Academy
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                Junior high school education with foundational studies in computing, science, and creative arts.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="work" class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Curated Portfolio</span>
+        <h2 class="section-title">Selected Creative Works</h2>
+        <p class="section-subtitle">Explore real-world client projects across photography, branding, digital products, and web builds.</p>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="portfolio-filter-bar">
+        <button class="filter-btn active" data-filter="all">
+          <i class="fas fa-th-large"></i> All Work
+        </button>
+        <button class="filter-btn" data-filter="photo">
+          <i class="fas fa-camera" style="color: var(--accent-photo);"></i> Photography
+        </button>
+        <button class="filter-btn" data-filter="graphic">
+          <i class="fas fa-pen-nib" style="color: var(--accent-graphic);"></i> Graphic Design
+        </button>
+        <button class="filter-btn" data-filter="uiux">
+          <i class="fas fa-mobile-alt" style="color: var(--accent-uiux);"></i> UI/UX Design
+        </button>
+        <button class="filter-btn" data-filter="wp">
+          <i class="fab fa-wordpress" style="color: var(--accent-wp);"></i> WordPress & Web
+        </button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" id="portfolioGrid">
+        
+        <!-- Item 1: Photography (Royal Blue Allure) -->
+        <div class="portfolio-card" data-category="photo" data-id="photo-1">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-photo">📸 Sackeys Lens</span>
+            <img src="assets/images/photography/royal-blue-portrait.jpg" alt="Royal Blue Allure Portrait" style="object-position: center 20%;">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-expand"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">High-Fashion Portraiture</span>
+            <h3 class="card-title">Royal Blue Allure – Evening Elegance</h3>
+            <p class="card-desc">Shot on Canon 6D with Canon 70-200mm f/2.8 full-frame lens. Captures intricate corset beadwork, sculptural feather fascinator, and smooth background bokeh.</p>
+            <div class="card-tags">
+              <span class="card-tag">Canon 6D</span>
+              <span class="card-tag">70-200mm f/2.8</span>
+              <span class="card-tag">Full-Frame</span>
+              <span class="card-tag">Sackeys Lens</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: UI/UX (Chickenman Pizzaman App) -->
+        <div class="portfolio-card" data-category="uiux" data-id="uiux-1">
+          <div class="card-media-wrap media-mobile-app">
+            <span class="card-badge badge-uiux">📱 UI/UX Design</span>
+            <img src="assets/images/uiux/chickenman-pizzaman-app.png" alt="CHICKENMAN PIZZAMAN Mobile App Design">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Food Delivery & Ordering App</span>
+            <h3 class="card-title">CHICKENMAN PIZZAMAN – Mobile App Design</h3>
+            <p class="card-desc">A mobile app design for CHICKENMAN PIZZAMAN. Intuitive food ordering interface featuring promotional combo campaigns (Jollof Chicken), dedicated category tabs, and streamlined checkout.</p>
+            <div class="card-tags">
+              <span class="card-tag">Figma</span>
+              <span class="card-tag">Mobile UI</span>
+              <span class="card-tag">Food Delivery</span>
+              <span class="card-tag">App Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Graphic Design (Ferdibel's Promotional Flyer) -->
+        <div class="portfolio-card" data-category="graphic" data-id="graphic-1">
+          <div class="card-media-wrap media-graphic-poster">
+            <span class="card-badge badge-graphic">🎨 Graphic Design</span>
+            <img src="assets/images/graphic/ferdibels-luxury-closet-flyer.jpg" alt="Ferdibel's Fragrance &amp; Luxury Closet Promotional Flyer">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Commercial Brand &amp; Retail Flyer</span>
+            <h3 class="card-title">FERDiBEL'S – Fragrance &amp; Luxury Closet Flyer</h3>
+            <p class="card-desc">Vibrant magenta retail flyer for a Takoradi fashion and fragrance brand, uniting product categories, model lookbook cutouts, luxury perfumes, watches, and delivery callouts.</p>
+            <div class="card-tags">
+              <span class="card-tag">Photoshop</span>
+              <span class="card-tag">Commercial Flyer</span>
+              <span class="card-tag">Social Media Ad</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: WordPress (Osu Skyline Residences CMS) -->
+        <div class="portfolio-card" data-category="wp" data-id="wp-1">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-wp">🌐 WordPress</span>
+            <img src="assets/images/wordpress/osu-skyline-wordpress.jpg" alt="Osu Skyline Residences Custom WordPress Website">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Custom WordPress Build</span>
+            <h3 class="card-title">Osu Skyline Residences – Luxury Real Estate CMS</h3>
+            <p class="card-desc">Bespoke WordPress real estate showcase for Accra's prime enclaves with ACF property listings, GH₵ pricing, and multi-location filtering.</p>
+            <div class="card-tags">
+              <span class="card-tag">WordPress</span>
+              <span class="card-tag">Elementor Pro</span>
+              <span class="card-tag">ACF Fields</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: Photography (Sapphire Silhouette) -->
+        <div class="portfolio-card" data-category="photo" data-id="photo-2">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-photo">📸 Sackeys Lens</span>
+            <img src="assets/images/photography/sapphire-majesty-full.jpg" alt="Sapphire Silhouette Full Gown" style="object-position: center 25%;">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-expand"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Couture & Cultural Fashion</span>
+            <h3 class="card-title">Sapphire Silhouette – Full Mermaid Flare</h3>
+            <p class="card-desc">Shot on Canon 6D with Canon 70-200mm f/2.8 full-frame lens. Full-length portrait highlighting the contoured mermaid gown with African print motif and telephoto compression.</p>
+            <div class="card-tags">
+              <span class="card-tag">Canon 6D</span>
+              <span class="card-tag">70-200mm f/2.8</span>
+              <span class="card-tag">Full-Frame</span>
+              <span class="card-tag">Sackeys Lens</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: UI/UX (Construction Clocking System) -->
+        <div class="portfolio-card" data-category="uiux" data-id="uiux-2">
+          <div class="card-media-wrap media-mobile-app">
+            <span class="card-badge badge-uiux">📱 UI/UX Design</span>
+            <img src="assets/images/uiux/construction-clocking-system.png" alt="Construction Company Clocking System Mobile App">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Workforce Management System</span>
+            <h3 class="card-title">Construction Company – Mobile Clocking System</h3>
+            <p class="card-desc">A mobile app clocking system for a construction company. Features quick-select clock-out reasons, offline persistence, and pending sync status indicators for field workers.</p>
+            <div class="card-tags">
+              <span class="card-tag">Figma</span>
+              <span class="card-tag">Mobile UI</span>
+              <span class="card-tag">Dark Mode</span>
+              <span class="card-tag">Offline-First</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 7: WordPress (Akan Botanics WooCommerce Store) -->
+        <div class="portfolio-card" data-category="wp" data-id="wp-2">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-wp">🌐 WordPress</span>
+            <img src="assets/images/wordpress/akan-botanics-woocommerce.jpg" alt="Akan Botanics WooCommerce Skincare Website">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">WooCommerce &amp; E-Commerce</span>
+            <h3 class="card-title">Akan Botanics – WooCommerce Skincare Store</h3>
+            <p class="card-desc">Responsive WooCommerce storefront for West African shea and botanical skincare with bestseller cards, reviews, and mobile-first checkout.</p>
+            <div class="card-tags">
+              <span class="card-tag">WooCommerce</span>
+              <span class="card-tag">Gutenberg</span>
+              <span class="card-tag">Responsive UI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 8: Graphic Design (Naming Ceremony Invitation Flyer) -->
+        <div class="portfolio-card" data-category="graphic" data-id="graphic-2">
+          <div class="card-media-wrap media-graphic-poster">
+            <span class="card-badge badge-graphic">🎨 Graphic Design</span>
+            <img src="assets/images/graphic/darku-naming-ceremony-flyer.jpg" alt="Mr &amp; Mrs Darku Naming Ceremony Invitation Flyer">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Event Invitation &amp; Print Design</span>
+            <h3 class="card-title">Mr &amp; Mrs Darku – Naming Ceremony Invite</h3>
+            <p class="card-desc">Warm blush-floral invitation featuring a framed baby portrait, refined serif typography, and clear event details for Dunwell Methodist Church.</p>
+            <div class="card-tags">
+              <span class="card-tag">Photoshop</span>
+              <span class="card-tag">Event Invite</span>
+              <span class="card-tag">Typography</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 9: Photography (Harmonious Celebration) -->
+        <div class="portfolio-card" data-category="photo" data-id="photo-3">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-photo">📸 Sackeys Lens</span>
+            <img src="assets/images/photography/celebration-group-portrait.jpg" alt="Harmonious Celebration Group Portrait" style="object-position: center 20%;">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-expand"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Celebration & Group Editorial</span>
+            <h3 class="card-title">Harmonious Celebration – Event Group Portrait</h3>
+            <p class="card-desc">Shot on Canon 6D with Canon 70-200mm f/2.8 full-frame lens. Elegant group editorial coordinating royal blue beaded couture with deep maroon traditional Ghanaian attire.</p>
+            <div class="card-tags">
+              <span class="card-tag">Canon 6D</span>
+              <span class="card-tag">70-200mm f/2.8</span>
+              <span class="card-tag">Full-Frame</span>
+              <span class="card-tag">Sackeys Lens</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 10: Graphic Design (El-Citadel Ministries Grace Banner) -->
+        <div class="portfolio-card" data-category="graphic" data-id="graphic-3">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-graphic">🎨 Graphic Design</span>
+            <img src="assets/images/graphic/el-citadel-grace-august-banner.jpg" alt="El-Citadel Ministries Grace Month of August Banner">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Ministry Theme &amp; Digital Banner</span>
+            <h3 class="card-title">El-Citadel Ministries – Grace (August)</h3>
+            <p class="card-desc">Dramatic warm sunburst and mountain-peak backdrop paired with bold geometric display type for El-Citadel Ministries' August prophetic theme.</p>
+            <div class="card-tags">
+              <span class="card-tag">Photoshop</span>
+              <span class="card-tag">Church Media</span>
+              <span class="card-tag">Digital Banner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 11: Photography (Sky Blue Studio Editorial) -->
+        <div class="portfolio-card" data-category="photo" data-id="photo-4">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-photo">📸 Sackeys Lens</span>
+            <img src="assets/images/photography/studio-blue-editorial.jpg" alt="Sky Blue Studio Minimalist Editorial Portrait" style="object-position: center 68%;">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-expand"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Studio Fashion &amp; Minimalist Editorial</span>
+            <h3 class="card-title">Earth &amp; Sky – Studio Portrait Editorial</h3>
+            <p class="card-desc">Minimalist studio portrait by Sackeys Lens pairing warm taupe-and-rust earth-tone tailoring against a seamless sky-blue backdrop with soft window-pane shadow gobos.</p>
+            <div class="card-tags">
+              <span class="card-tag">Studio Editorial</span>
+              <span class="card-tag">Color Contrast</span>
+              <span class="card-tag">Gobo Lighting</span>
+              <span class="card-tag">Sackeys Lens</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 12: WordPress (Nexus Digital GH Agency Landing Page) -->
+        <div class="portfolio-card" data-category="wp" data-id="wp-3">
+          <div class="card-media-wrap">
+            <span class="card-badge badge-wp">🌐 WordPress</span>
+            <img src="assets/images/wordpress/nexus-digital-wordpress.jpg" alt="Nexus Digital GH Custom WordPress Agency Website">
+            <div class="card-overlay-btn">
+              <span class="card-overlay-icon"><i class="fas fa-external-link-alt"></i></span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">High-Converting Landing Page</span>
+            <h3 class="card-title">Nexus Digital GH – Agency &amp; SaaS WordPress</h3>
+            <p class="card-desc">Dark-mode WordPress landing page featuring glassmorphic KPI cards, custom Gutenberg service blocks, gradient CTAs, and fast static caching.</p>
+            <div class="card-tags">
+              <span class="card-tag">WordPress</span>
+              <span class="card-tag">Custom Blocks</span>
+              <span class="card-tag">Dark UI</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Services & Creative Pillars Section -->
+  <section id="services" class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">What I Offer</span>
+        <h2 class="section-title">Four Pillars of Creative Craft</h2>
+        <p class="section-subtitle">A seamless synthesis of photography, brand identity, user interface design, and functional web builds.</p>
+      </div>
+
+      <div class="services-grid">
+        
+        <!-- Service 1: Photography (Sackeys Lens) -->
+        <div class="service-card">
+          <div class="service-icon-box icon-photo">
+            <i class="fas fa-camera-retro"></i>
+          </div>
+          <h3>Photography (Sackeys Lens)</h3>
+          <p>Commercial shoots, editorial portraits, and event imagery by Sackeys Lens that capture genuine mood and elevate brand prestige.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Commercial & Product Shoots</li>
+            <li><i class="fas fa-check"></i> Editorial & Portraiture</li>
+            <li><i class="fas fa-check"></i> High-End Color Grading</li>
+            <li><i class="fas fa-check"></i> RAW Processing & Retouching</li>
+          </ul>
+        </div>
+
+        <!-- Service 2: Graphic Design -->
+        <div class="service-card">
+          <div class="service-icon-box icon-graphic">
+            <i class="fas fa-bezier-curve"></i>
+          </div>
+          <h3>Graphic Design</h3>
+          <p>Distinctive visual identities, promotional flyers, posters, typography systems, and social media graphics that drive engagement.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Brand Identity Guidelines</li>
+            <li><i class="fas fa-check"></i> Social Media Posts & Flyers</li>
+            <li><i class="fas fa-check"></i> Logo Systems & Vectors</li>
+            <li><i class="fas fa-check"></i> Adobe Photoshop & Illustrator</li>
+          </ul>
+        </div>
+
+        <!-- Service 3: UI/UX Design -->
+        <div class="service-card">
+          <div class="service-icon-box icon-uiux">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>Human-centered digital products, mobile apps, responsive web interfaces, and design systems crafted in Figma with interactive prototyping.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Wireframing & User Flows</li>
+            <li><i class="fas fa-check"></i> Mobile & Web App Interfaces</li>
+            <li><i class="fas fa-check"></i> Design Systems in Figma</li>
+            <li><i class="fas fa-check"></i> Usability & Prototyping</li>
+          </ul>
+        </div>
+
+        <!-- Service 4: Web & Software Dev -->
+        <div class="service-card">
+          <div class="service-icon-box icon-wp">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Web & Software Dev</h3>
+          <p>Design-led development. Bringing Figma designs to life with responsive modern frontend code, CMS builds, and computer science rigor.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Figma-to-Web Builds</li>
+            <li><i class="fas fa-check"></i> Responsive HTML5 / CSS3 / JS</li>
+            <li><i class="fas fa-check"></i> CMS & Custom Web Applications</li>
+            <li><i class="fas fa-check"></i> Performance & Speed Tuning</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills Matrix & Honest WordPress Breakdown -->
+  <section id="skills" class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Technical Toolbox</span>
+        <h2 class="section-title">Skills & Honest Proficiency</h2>
+        <p class="section-subtitle">Transparency is key: here is exactly where my expertise lies across design, camera gear, and web tech.</p>
+      </div>
+
+      <div class="skills-wrapper">
+        
+        <!-- Left: Skill Progress Bars -->
+        <div class="skill-bar-group">
+          
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span><i class="fas fa-mobile-alt" style="color: var(--accent-uiux); margin-right: 6px;"></i> Web & App Designing (UI/UX, Figma)</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-progress" style="width: 90%; background: var(--accent-uiux);"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span><i class="fas fa-pen-nib" style="color: var(--accent-graphic); margin-right: 6px;"></i> Graphic Designing (Photoshop & Illustrator)</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-progress" style="width: 90%; background: var(--accent-graphic);"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span><i class="fas fa-camera text-pink" style="color: var(--accent-photo); margin-right: 6px;"></i> Photography (Sackeys Lens)</span>
+              <span>92%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-progress" style="width: 92%; background: var(--accent-photo);"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span><i class="fas fa-code" style="color: var(--accent-wp); margin-right: 6px;"></i> Web Dev & Software Engineering</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-progress" style="width: 85%; background: var(--accent-wp);"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span><i class="fas fa-file-word" style="color: #2b579a; margin-right: 6px;"></i> Microsoft Word & Documentation</span>
+              <span>95%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-progress" style="width: 95%; background: #2b579a;"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-meta">
+              <span><i class="fas fa-tools" style="color: #f59e0b; margin-right: 6px;"></i> Computer Hardware Troubleshooting</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-progress" style="width: 80%; background: #f59e0b;"></div>
+            </div>
+          </div>
+
+          <!-- Tools Tags -->
+          <div style="margin-top: 10px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Software & Hardware Arsenal:</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <span class="card-tag">Figma</span>
+              <span class="card-tag">Adobe Photoshop</span>
+              <span class="card-tag">Adobe Illustrator</span>
+              <span class="card-tag">HTML5 / CSS3 / JS</span>
+              <span class="card-tag">Microsoft Word</span>
+              <span class="card-tag">Hardware Maintenance</span>
+              <span class="card-tag">Sackeys Lens Studio</span>
+              <span class="card-tag">Computer Science B.Tech</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Hybrid Advantage Card -->
+        <div class="wp-special-card">
+          <div class="wp-badge-tag">
+            <i class="fas fa-bolt"></i> Hybrid Advantage
+          </div>
+          <h3>Why Being a Designer & Technologist is Your Advantage</h3>
+          <p>
+            As a graphic designer and software engineer studying B.Tech Computer Science and running Sackeys Lens, <strong>I bridge the gap between imagination and execution</strong>. No lost vision between creative concept, code, and final media.
+          </p>
+          
+          <div class="wp-can-do-list">
+            <div class="wp-can-do-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Figma to Responsive Web</span>
+            </div>
+            <div class="wp-can-do-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Brand Identity & Print Flyers</span>
+            </div>
+            <div class="wp-can-do-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Sackeys Lens Commercial Shoots</span>
+            </div>
+            <div class="wp-can-do-item">
+              <i class="fas fa-check-circle"></i>
+              <span>UI/UX Mockups & Wireframing</span>
+            </div>
+            <div class="wp-can-do-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Hardware Assembly & Support</span>
+            </div>
+            <div class="wp-can-do-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Creative Problem-Solving</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Project Cost Estimator Section -->
+  <section id="estimator" class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Instant Quote</span>
+        <h2 class="section-title">Interactive Project Estimator</h2>
+        <p class="section-subtitle">Select the creative services and scope you need to calculate an instant ballpark estimate for your project.</p>
+      </div>
+
+      <!-- Estimator Country / Currency Switcher Bar -->
+      <div class="estimator-currency-bar">
+        <div class="currency-bar-label">
+          <i class="fas fa-coins" style="color: var(--accent-photo);"></i>
+          <span>Preferred Currency:</span>
+        </div>
+        <div class="currency-selector-wrap">
+          <i class="fas fa-globe currency-globe-icon"></i>
+          <select id="currencySelectEstimator" class="currency-select" aria-label="Select Estimator Currency">
+            <option value="GHS">🇬🇭 Ghana • GHS (GH₵)</option>
+            <option value="USD">🇺🇸 United States • USD ($)</option>
+            <option value="GBP">🇬🇧 United Kingdom • GBP (£)</option>
+            <option value="EUR">🇪🇺 European Union • EUR (€)</option>
+            <option value="NGN">🇳🇬 Nigeria • NGN (₦)</option>
+            <option value="CAD">🇨🇦 Canada • CAD (CA$)</option>
+            <option value="AUD">🇦🇺 Australia • AUD (A$)</option>
+            <option value="ZAR">🇿🇦 South Africa • ZAR (R)</option>
+            <option value="KES">🇰🇪 Kenya • KES (KSh)</option>
+            <option value="AED">🇦🇪 UAE • AED (AED)</option>
+          </select>
+        </div>
+        <span class="currency-indicator-tag" id="currencyNotice">Prices in USD</span>
+      </div>
+
+      <div class="estimator-card">
+        <form id="estimatorForm" class="estimator-grid">
+          
+          <!-- Left Options Area -->
+          <div>
+            
+            <!-- Category 1: Photography -->
+            <div class="estimator-category-title">
+              <i class="fas fa-camera text-pink" style="color: var(--accent-photo);"></i>
+              <span>1. Photography & Imagery</span>
+            </div>
+            <div class="estimator-options-grid">
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Half-Day Commercial Shoot (4 Hrs)" data-price="26" data-price-ghs="400">
+                <div class="choice-info">
+                  <span class="choice-name">Half-Day Shoot (4h)</span>
+                  <span class="choice-price">+$26</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Full-Day Commercial Shoot (8 Hrs)" data-price="65" data-price-ghs="1000">
+                <div class="choice-info">
+                  <span class="choice-name">Full-Day Shoot (8h)</span>
+                  <span class="choice-price">+$65</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="High-End RAW Retouching (20 Photos)" data-price="129" data-price-ghs="2000">
+                <div class="choice-info">
+                  <span class="choice-name">Pro Retouching Pack</span>
+                  <span class="choice-price">+$129</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Category 2: Branding & Graphic Design -->
+            <div class="estimator-category-title">
+              <i class="fas fa-pen-nib" style="color: var(--accent-graphic);"></i>
+              <span>2. Brand & Graphic Design</span>
+            </div>
+            <div class="estimator-options-grid">
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Custom Logo Mark & Typography" data-price="26" data-price-ghs="400" checked>
+                <div class="choice-info">
+                  <span class="choice-name">Logo & Wordmark</span>
+                  <span class="choice-price">+$26</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Complete Brand Identity Kit & Guidelines" data-price="97" data-price-ghs="1500">
+                <div class="choice-info">
+                  <span class="choice-name">Full Brand System</span>
+                  <span class="choice-price">+$97</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Social Media & Print Collateral Pack" data-price="129" data-price-ghs="2000">
+                <div class="choice-info">
+                  <span class="choice-name">Social & Print Pack</span>
+                  <span class="choice-price">+$129</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Category 3: UI/UX Design -->
+            <div class="estimator-category-title">
+              <i class="fas fa-mobile-alt" style="color: var(--accent-uiux);"></i>
+              <span>3. Product & UI/UX Design</span>
+            </div>
+            <div class="estimator-options-grid">
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Mobile App UI (5-8 Key Screens)" data-price="258" data-price-ghs="4000">
+                <div class="choice-info">
+                  <span class="choice-name">Mobile App UI (5-8 Screens)</span>
+                  <span class="choice-price">+$258</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Web Platform / Dashboard UI" data-price="323" data-price-ghs="5000" checked>
+                <div class="choice-info">
+                  <span class="choice-name">Web App / Dashboard</span>
+                  <span class="choice-price">+$323</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Interactive Figma Clickable Prototype" data-price="774" data-price-ghs="12000">
+                <div class="choice-info">
+                  <span class="choice-name">Interactive Prototype</span>
+                  <span class="choice-price">+$774</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Category 4: WordPress & Web -->
+            <div class="estimator-category-title">
+              <i class="fab fa-wordpress" style="color: var(--accent-wp);"></i>
+              <span>4. WordPress & Web Build</span>
+            </div>
+            <div class="estimator-options-grid">
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="High-Converting WordPress Landing Page" data-price="500">
+                <div class="choice-info">
+                  <span class="choice-name">WP Landing Page</span>
+                  <span class="choice-price">+$500</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="Multi-Page Custom WordPress Website" data-price="1100" checked>
+                <div class="choice-info">
+                  <span class="choice-name">Full WordPress Site (5-8 Pages)</span>
+                  <span class="choice-price">+$1,100</span>
+                </div>
+              </label>
+              <label class="estimator-choice">
+                <input type="checkbox" data-name="WooCommerce E-Commerce Store" data-price="600">
+                <div class="choice-info">
+                  <span class="choice-name">WooCommerce Addon</span>
+                  <span class="choice-price">+$600</span>
+                </div>
+              </label>
+            </div>
+
+          </div>
+
+          <!-- Right Summary Area -->
+          <div>
+            <div class="estimator-summary-box">
+              <div class="summary-price-display">
+                <div class="summary-price-label">Estimated Investment</div>
+                <div class="summary-price-val" id="estimatorPrice">$1,449</div>
+                <div class="summary-converted-subtext" id="estimatorSubPrice" style="display: none;"></div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Estimated turnaround: 2 - 4 Weeks</div>
+              </div>
+
+              <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; color: var(--text-primary);">
+                Selected Deliverables:
+              </div>
+              <div class="selected-services-list" id="selectedServicesList"></div>
+
+              <button type="button" id="applyEstimateToContact" class="btn btn-primary btn-block">
+                <i class="fas fa-paper-plane"></i> APPLY QUOTE & BOOK
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Client Feedback</span>
+        <h2 class="section-title">What Clients Say</h2>
+        <p class="section-subtitle">Honest reviews from founders, marketing leads, and creative directors.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "Finding one person in Accra who can shoot crisp commercial product photos, design a slick mobile interface, and build our website was a game-changer. Saved us months of hiring and back-and-forth."
+          </p>
+          <div class="testimonial-author">
+            <img src="assets/images/clients/client-kwame-boateng.jpg" alt="Kwame Boateng" class="author-avatar">
+            <div>
+              <div class="author-name">Kwame Boateng</div>
+              <div class="author-role">Founder, Accra Brew &amp; Lifestyle</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "The mobile app design created for Chickenman Pizzaman was top-tier. Intuitive meal ordering flows, appetizing visual hierarchy, and the design handoff was remarkably smooth."
+          </p>
+          <div class="testimonial-author">
+            <img src="assets/images/clients/client-abena-mensah.jpg" alt="Abena Mensah" class="author-avatar">
+            <div>
+              <div class="author-name">Abena Mensah</div>
+              <div class="author-role">Product Lead, Chickenman Pizzaman</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "Our team needed a reliable site clocking interface and clean digital brand. Ferdinand translated our field workflow into an intuitive, fast platform that our crews and clients love."
+          </p>
+          <div class="testimonial-author">
+            <img src="assets/images/clients/client-nii-armah.jpg" alt="Nii Armah Tagoe" class="author-avatar">
+            <div>
+              <div class="author-name">Nii Armah Tagoe</div>
+              <div class="author-role">Operations Lead, Osu Civil &amp; Build Ltd.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact & Booking Section -->
+  <section id="contact" class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Let's Connect</span>
+        <h2 class="section-title">Start Your Project Today</h2>
+        <p class="section-subtitle">Have an upcoming photoshoot, branding project, UI/UX design, or web application? Send a message.</p>
+      </div>
+
+      <div class="contact-grid">
+        
+        <!-- Contact Info Card -->
+        <div class="contact-info-card">
+          <h3 style="font-size: 24px; margin-bottom: 16px;">Let's build something extraordinary together.</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 30px; line-height: 1.7;">
+            Whether you need a full end-to-end visual overhaul, custom UI/UX design, Sackeys Lens photography shoot, or a dedicated software project, I am available for new creative opportunities.
+          </p>
+
+          <div class="contact-method">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Direct Email</div>
+              <a href="mailto:sackeyferdinand79@gmail.com" style="font-weight: 700;">sackeyferdinand79@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Direct Phone / WhatsApp</div>
+              <a href="tel:0271245948" style="font-weight: 700;">027 124 5948 / 053 182 2502</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Location & Availability</div>
+              <div style="font-weight: 700;">Accra Odorkor Alpina Street, Ghana</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-info-card">
+          <form id="contactForm">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label for="contactName">Your Name *</label>
+                <input type="text" id="contactName" required placeholder="e.g. Sarah Jenkins" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" required placeholder="sarah@company.com" class="form-control">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactService">Primary Service Needed</label>
+              <select id="contactService" class="form-control">
+                <option value="all-in-one">Complete Project (Graphic Design + Web + Photography)</option>
+                <option value="uiux">UI/UX & App Design (Figma, Mobile & Web)</option>
+                <option value="webdev">Web Development & Custom Website</option>
+                <option value="branding">Graphic Design & Brand Identity (Flyers, Social Media)</option>
+                <option value="photography">Commercial / Studio Photography (Sackeys Lens)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Project Details / Message *</label>
+              <textarea id="contactMessage" rows="5" required placeholder="Tell me about your project, goals, timeline, and budget..." class="form-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="padding: 14px; font-size: 15px;">
+              <i class="fas fa-paper-plane"></i> SEND PROJECT INQUIRY
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="#hero" class="nav-logo">
+          <span>FERDINAND</span><span class="logo-dot"></span>
+        </a>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+          Graphic Designer &bull; Web Designer &bull; Photographer (Sackeys Lens) &bull; UI/UX &bull; Software Engineer
+        </p>
+      </div>
+
+      <div class="social-links">
+        <a href="https://wa.me/233271245948" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/sackeys_lens/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram (@sackeys_lens)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://t.me/annan_79" target="_blank" rel="noopener noreferrer" class="social-btn" title="Telegram (@annan_79)" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        <a href="https://www.linkedin.com/in/ferdinand-sackey-754993277/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+
+      <div style="font-size: 12px; color: var(--text-muted);">
+        &copy; <span id="year">2026</span> Ferdinand Annan Sackey. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photography Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop">
+    <div class="modal-dialog lightbox-dialog">
+      <button class="modal-close-btn" title="Close Lightbox"><i class="fas fa-times"></i></button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Enlarged Photo">
+      </div>
+      <h3 id="lightboxTitle" style="font-size: 18px; margin-bottom: 6px; color: #fff;"></h3>
+      <p id="lightboxDesc" style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.6;"></p>
+      <div class="lightbox-exif-bar">
+        <span><i class="fas fa-camera text-pink" style="color: var(--accent-photo);"></i> <span id="lightboxExifCamera"></span></span>
+        <span><i class="fas fa-circle-notch"></i> <span id="lightboxExifLens"></span></span>
+        <span><i class="fas fa-sliders-h"></i> <span id="lightboxExifSettings"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deep-Dive Case Study Modal -->
+  <div id="caseStudyModal" class="modal-backdrop">
+    <div class="modal-dialog" style="padding: 30px;">
+      <button class="modal-close-btn" title="Close Case Study"><i class="fas fa-times"></i></button>
+      
+      <div style="margin-bottom: 20px;">
+        <span id="csCategory" class="card-category" style="color: var(--accent-graphic);"></span>
+        <h2 id="csTitle" style="font-size: 26px; margin: 6px 0 14px;"></h2>
+        <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap;">
+          <span>Client: <strong id="csClient" style="color: var(--text-primary);"></strong></span>
+          <span>Duration: <strong id="csDuration" style="color: var(--text-primary);"></strong></span>
+          <div id="csTools" style="display: flex; gap: 4px;"></div>
+        </div>
+      </div>
+
+      <div class="cs-image-container">
+        <img id="csImage" src="" alt="Case study hero">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px;">
+        <div>
+          <h4 style="font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">The Challenge</h4>
+          <p id="csBrief" style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;"></p>
+        </div>
+        <div>
+          <h4 style="font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">The Creative Solution</h4>
+          <p id="csSolution" style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;"></p>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px;">
+        <h4 style="font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--accent-wp); margin-bottom: 6px;">
+          <i class="fas fa-trophy"></i> Key Results & Impact
+        </h4>
+        <p id="csResults" style="font-size: 14px; color: var(--text-primary); font-weight: 600;"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
