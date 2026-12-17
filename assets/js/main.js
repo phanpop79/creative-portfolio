@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCostEstimator();
   initContactForm();
   initSmoothScroll();
+  initClientGalleryAndReviews();
+  initOwnerStudio();
 });
 
 // 1. Dark / Light Theme Toggle with LocalStorage
@@ -662,4 +664,1087 @@ function showToast(message, type = 'success') {
     toast.style.opacity = '0';
     toast.style.transform = 'translateY(10px)';
   }, 4000);
+}
+
+// ==========================================================================
+// 9. Client Picture Showcase, Proofing & Reviews Engine
+// ==========================================================================
+const STORAGE_KEYS = {
+  localGalleries: 'portfolio-local-galleries',
+  localReviews: 'portfolio-local-reviews',
+  favorites: 'portfolio-client-favorites',
+  ghConfig: 'portfolio-gh-config'
+};
+
+const studioState = {
+  remoteGalleries: [],
+  localGalleries: [],
+  remoteReviews: [],
+  localReviews: [],
+  favorites: new Set(),
+  activeClientFilter: 'all',
+  pendingFiles: []
+};
+
+function readStorageJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorageJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function fetchJsonManifest(path) {
+  try {
+    const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function isSafeImageSrc(src) {
+  if (typeof src !== 'string') return false;
+  const trimmed = src.trim();
+  return (
+    trimmed.startsWith('assets/') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('data:image/')
+  );
+}
+
+async function initClientGalleryAndReviews() {
+  studioState.localGalleries = readStorageJson(STORAGE_KEYS.localGalleries, []);
+  studioState.localReviews = readStorageJson(STORAGE_KEYS.localReviews, []);
+  studioState.favorites = new Set(readStorageJson(STORAGE_KEYS.favorites, []));
+
+  const [galleries, reviews] = await Promise.all([
+    fetchJsonManifest('assets/data/galleries.json'),
+    fetchJsonManifest('assets/data/reviews.json')
+  ]);
+
+  studioState.remoteGalleries = galleries;
+  studioState.remoteReviews = reviews;
+
+  renderClientGallery();
+  renderDynamicReviews();
+  initReviewForm();
+  renderStudioLists();
+}
+
+function getAllGalleries() {
+  const byId = new Map();
+  studioState.remoteGalleries.forEach(item => {
+    if (item && item.id) byId.set(item.id, { ...item, source: 'github' });
+  });
+  studioState.localGalleries.forEach(item => {
+    if (item && item.id && !byId.has(item.id)) {
+      byId.set(item.id, { ...item, source: 'local' });
+    }
+  });
+  return Array.from(byId.values());
+}
+
+function getAllReviews() {
+  const byId = new Map();
+  studioState.remoteReviews.forEach(item => {
+    if (item && item.id) byId.set(item.id, { ...item, source: 'github' });
+  });
+  studioState.localReviews.forEach(item => {
+    if (item && item.id && !byId.has(item.id)) {
+      byId.set(item.id, { ...item, source: 'local' });
+    }
+  });
+  return Array.from(byId.values());
+}
+
+function renderClientGallery() {
+  const grid = document.getElementById('clientGalleryGrid');
+  const filterBar = document.getElementById('clientGalleryFilters');
+  if (!grid || !filterBar) return;
+
+  const items = getAllGalleries();
+  const clients = Array.from(new Set(items.map(i => (i.client || '').trim()).filter(Boolean)));
+
+  filterBar.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = `filter-btn${studioState.activeClientFilter === 'all' ? ' active' : ''}`;
+  allBtn.innerHTML = '<i class="fas fa-images"></i> All Client Galleries';
+  allBtn.addEventListener('click', () => {
+    studioState.activeClientFilter = 'all';
+    renderClientGallery();
+  });
+  filterBar.appendChild(allBtn);
+
+  clients.forEach(clientName => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `filter-btn${studioState.activeClientFilter === clientName ? ' active' : ''}`;
+    btn.textContent = clientName;
+    btn.addEventListener('click', () => {
+      studioState.activeClientFilter = clientName;
+      renderClientGallery();
+    });
+    filterBar.appendChild(btn);
+  });
+
+  const filtered = studioState.activeClientFilter === 'all'
+    ? items
+    : items.filter(i => (i.client || '').trim() === studioState.activeClientFilter);
+
+  grid.innerHTML = '';
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'client-gallery-empty';
+    empty.innerHTML = '<i class="fas fa-photo-video"></i><h4>No client pictures uploaded yet</h4><p style="font-size:14px; margin:6px 0 16px;">Click "Upload Pictures (Owner)" above to publish client proofs directly to GitHub so clients can view and review them here.</p>';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary btn-sm';
+    btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Upload First Client Pictures';
+    btn.addEventListener('click', () => openStudioModal('upload'));
+    empty.appendChild(btn);
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'portfolio-card';
+
+    const mediaWrap = document.createElement('div');
+    mediaWrap.className = 'card-media-wrap';
+
+    const badge = document.createElement('span');
+    badge.className = 'card-badge badge-photo';
+    badge.textContent = item.client || 'Client Gallery';
+    mediaWrap.appendChild(badge);
+
+    const img = document.createElement('img');
+    img.src = isSafeImageSrc(item.image) ? item.image : '';
+    img.alt = item.title || item.client || 'Client gallery picture';
+    img.loading = 'lazy';
+    mediaWrap.appendChild(img);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'card-overlay-btn';
+    overlay.innerHTML = '<span class="card-overlay-icon"><i class="fas fa-expand"></i></span>';
+    mediaWrap.appendChild(overlay);
+
+    mediaWrap.addEventListener('click', () => {
+      openLightbox({
+        image: isSafeImageSrc(item.image) ? item.image : '',
+        title: item.title || item.client || 'Client Picture',
+        desc: item.caption || `Uploaded for ${item.client || 'Client View'}`,
+        exif: {
+          camera: item.client || 'Client Gallery',
+          lens: item.category || 'Photography',
+          aperture: item.createdAt || 'Published',
+          shutter: item.source === 'local' ? 'Local Preview' : 'GitHub Live',
+          iso: 'Client Proof'
+        }
+      });
+    });
+
+    const content = document.createElement('div');
+    content.className = 'card-content';
+
+    const cat = document.createElement('span');
+    cat.className = 'card-category';
+    cat.textContent = `${item.category || 'Photography'}${item.source === 'local' ? ' • Local Preview' : ''}`;
+
+    const title = document.createElement('h3');
+    title.className = 'card-title';
+    title.textContent = item.title || 'Untitled Proof';
+
+    const desc = document.createElement('p');
+    desc.className = 'card-desc';
+    desc.textContent = item.caption || `Delivered for ${item.client || 'client review'}.`;
+
+    const actions = document.createElement('div');
+    actions.className = 'client-card-actions';
+
+    const favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    const isFav = studioState.favorites.has(item.id);
+    favBtn.className = `client-action-btn${isFav ? ' favorited' : ''}`;
+    favBtn.innerHTML = `<i class="fas fa-heart"></i> <span>${isFav ? 'Picked' : 'Favorite'}</span>`;
+    favBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (studioState.favorites.has(item.id)) {
+        studioState.favorites.delete(item.id);
+      } else {
+        studioState.favorites.add(item.id);
+      }
+      writeStorageJson(STORAGE_KEYS.favorites, Array.from(studioState.favorites));
+      renderClientGallery();
+    });
+
+    const revBtn = document.createElement('button');
+    revBtn.type = 'button';
+    revBtn.className = 'client-action-btn';
+    revBtn.innerHTML = '<i class="fas fa-star"></i> Review';
+    revBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const projInput = document.getElementById('reviewProject');
+      if (projInput) {
+        projInput.value = item.client ? `${item.client} — ${item.title || ''}`.trim() : (item.title || '');
+      }
+      document.getElementById('leaveReviewBox')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('reviewName')?.focus();
+    });
+
+    actions.appendChild(favBtn);
+    actions.appendChild(revBtn);
+
+    content.appendChild(cat);
+    content.appendChild(title);
+    content.appendChild(desc);
+    content.appendChild(actions);
+
+    card.appendChild(mediaWrap);
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+}
+
+function renderDynamicReviews() {
+  const grid = document.getElementById('testimonialsGrid');
+  if (!grid) return;
+
+  grid.querySelectorAll('.dynamic-review-card').forEach(el => el.remove());
+
+  const reviews = getAllReviews();
+  reviews.forEach(rev => {
+    const card = document.createElement('div');
+    card.className = 'testimonial-card dynamic-review-card';
+
+    const topWrap = document.createElement('div');
+
+    const starsRow = document.createElement('div');
+    starsRow.className = 'testimonial-stars';
+    const starCount = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+    const starsSpan = document.createElement('span');
+    starsSpan.textContent = '★'.repeat(starCount) + '☆'.repeat(5 - starCount);
+    starsRow.appendChild(starsSpan);
+
+    if (rev.project || rev.source === 'local') {
+      const pill = document.createElement('span');
+      pill.className = 'testimonial-project-pill';
+      pill.textContent = rev.source === 'local' && !rev.published
+        ? `${rev.project ? rev.project + ' • ' : ''}Pending Approval`
+        : rev.project;
+      starsRow.appendChild(pill);
+    }
+
+    const quote = document.createElement('p');
+    quote.className = 'testimonial-quote';
+    quote.textContent = `"${rev.quote || ''}"`;
+
+    topWrap.appendChild(starsRow);
+    topWrap.appendChild(quote);
+
+    const author = document.createElement('div');
+    author.className = 'testimonial-author';
+
+    const initials = (rev.name || 'CL')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0].toUpperCase())
+      .join('');
+
+    const avatar = document.createElement('div');
+    avatar.className = 'author-avatar-initials';
+    avatar.textContent = initials || 'CL';
+
+    const info = document.createElement('div');
+    const nameEl = document.createElement('div');
+    nameEl.className = 'author-name';
+    nameEl.textContent = rev.name || 'Client';
+
+    const roleEl = document.createElement('div');
+    roleEl.className = 'author-role';
+    roleEl.textContent = rev.role || (rev.createdAt ? `Reviewed ${rev.createdAt}` : 'Verified Client');
+
+    info.appendChild(nameEl);
+    info.appendChild(roleEl);
+    author.appendChild(avatar);
+    author.appendChild(info);
+
+    card.appendChild(topWrap);
+    card.appendChild(author);
+    grid.appendChild(card);
+  });
+}
+
+function initReviewForm() {
+  const form = document.getElementById('reviewForm');
+  const starContainer = document.getElementById('reviewStarInput');
+  const ratingInput = document.getElementById('reviewRatingValue');
+  if (!form || !starContainer || !ratingInput) return;
+
+  const stars = Array.from(starContainer.querySelectorAll('.star-btn'));
+  const applyStarSelection = (val) => {
+    ratingInput.value = String(val);
+    stars.forEach(btn => {
+      const r = Number(btn.dataset.rating);
+      btn.classList.toggle('active', r <= val);
+    });
+  };
+
+  stars.forEach(btn => {
+    btn.addEventListener('click', () => applyStarSelection(Number(btn.dataset.rating)));
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+
+    const name = document.getElementById('reviewName')?.value.trim() || '';
+    const role = document.getElementById('reviewRole')?.value.trim() || '';
+    const project = document.getElementById('reviewProject')?.value.trim() || '';
+    const quote = document.getElementById('reviewQuote')?.value.trim() || '';
+    const rating = Number(ratingInput.value) || 5;
+
+    if (!name || !quote) return;
+
+    const newReview = {
+      id: `review-${Date.now()}`,
+      name,
+      role: role || 'Client',
+      project,
+      rating,
+      quote,
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting Review...';
+
+    studioState.localReviews.unshift(newReview);
+    writeStorageJson(STORAGE_KEYS.localReviews, studioState.localReviews);
+    renderDynamicReviews();
+    renderStudioLists();
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/sackeyferdinand79@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          role: newReview.role,
+          project: project || 'General Portfolio',
+          rating: `${rating}/5 Stars`,
+          review: quote,
+          json_for_github: JSON.stringify(newReview),
+          _subject: `New Client Review (${rating}/5 Stars) from ${name}`,
+          _captcha: 'false'
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || (data.success !== true && data.success !== 'true')) {
+        throw new Error(data.message || 'Email delivery failed');
+      }
+      showToast('Thank you! Your review has been posted and sent to Ferdinand\'s Gmail.', 'success');
+    } catch {
+      showToast('Review saved on your screen! (Auto-email unavailable offline—please publish via Studio or email directly.)', 'error');
+    } finally {
+      form.reset();
+      applyStarSelection(5);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    }
+  });
+}
+
+// ==========================================================================
+// 10. Owner Upload & GitHub Publisher Studio
+// ==========================================================================
+function getGhConfig() {
+  const saved = readStorageJson(STORAGE_KEYS.ghConfig, {});
+  return {
+    owner: saved.owner || 'phanpop79',
+    repo: saved.repo || 'creative-portfolio',
+    branch: saved.branch || 'main',
+    token: saved.token || ''
+  };
+}
+
+function updateGhStatusBadge(connectedText) {
+  const badge = document.getElementById('githubStatusBadge');
+  if (!badge) return;
+  const cfg = getGhConfig();
+  const isConnected = Boolean(cfg.token);
+  badge.className = `gh-status-pill ${isConnected ? 'connected' : 'disconnected'}`;
+  badge.innerHTML = '<i class="fas fa-circle"></i> <span></span>';
+  badge.querySelector('span').textContent = isConnected
+    ? (connectedText || `Connected: ${cfg.owner}/${cfg.repo}`)
+    : 'GitHub Not Connected';
+}
+
+function openStudioModal(tabName = 'upload') {
+  const modal = document.getElementById('studioModal');
+  if (!modal) return;
+  switchStudioTab(tabName);
+  renderStudioLists();
+  updateGhStatusBadge();
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchStudioTab(tabName) {
+  document.querySelectorAll('.studio-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.studioTab === tabName);
+  });
+  document.querySelectorAll('.studio-pane').forEach(pane => {
+    pane.classList.toggle('active', pane.dataset.studioPane === tabName);
+  });
+}
+
+function initOwnerStudio() {
+  const openBtn = document.getElementById('openStudioBtn');
+  if (openBtn) {
+    openBtn.addEventListener('click', () => openStudioModal('upload'));
+  }
+  if (window.location.hash === '#studio') {
+    openStudioModal('upload');
+  }
+
+  document.querySelectorAll('.studio-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchStudioTab(tab.dataset.studioTab));
+  });
+
+  const cfg = getGhConfig();
+  const ownerInput = document.getElementById('ghOwnerInput');
+  const repoInput = document.getElementById('ghRepoInput');
+  const tokenInput = document.getElementById('ghTokenInput');
+  if (ownerInput) ownerInput.value = cfg.owner;
+  if (repoInput) repoInput.value = cfg.repo;
+  if (tokenInput) tokenInput.value = cfg.token;
+  updateGhStatusBadge();
+
+  initStudioFilePicker();
+  initStudioUploadActions();
+  initStudioReviewPublisher();
+  initStudioGithubSettings();
+}
+
+function initStudioFilePicker() {
+  const fileInput = document.getElementById('studioFileInput');
+  const dropzone = document.getElementById('studioDropzone');
+  if (!fileInput || !dropzone) return;
+
+  const addFiles = (files) => {
+    Array.from(files).forEach(file => {
+      if (file.type && file.type.startsWith('image/')) {
+        studioState.pendingFiles.push(file);
+      }
+    });
+    renderPendingFilePreviews();
+  };
+
+  fileInput.addEventListener('change', (e) => {
+    addFiles(e.target.files);
+    fileInput.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+    });
+  });
+
+  dropzone.addEventListener('drop', (e) => {
+    if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
+  });
+}
+
+function renderPendingFilePreviews() {
+  const container = document.getElementById('studioFilePreviewList');
+  if (!container) return;
+  container.innerHTML = '';
+
+  studioState.pendingFiles.forEach((file, idx) => {
+    const item = document.createElement('div');
+    item.className = 'studio-preview-item';
+
+    const img = document.createElement('img');
+    img.alt = file.name;
+    const reader = new FileReader();
+    reader.onload = () => { img.src = reader.result; };
+    reader.readAsDataURL(file);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'studio-preview-remove';
+    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+    removeBtn.addEventListener('click', () => {
+      studioState.pendingFiles.splice(idx, 1);
+      renderPendingFilePreviews();
+    });
+
+    item.appendChild(img);
+    item.appendChild(removeBtn);
+    container.appendChild(item);
+  });
+}
+
+function optimizeImageForUpload(file, maxDimension = 1800, quality = 0.86) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image format.'));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDimension || height > maxDimension) {
+          if (width >= height) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          } else {
+            width = Math.round((width * maxDimension) / height);
+            height = maxDimension;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const base64 = dataUrl.split(',')[1];
+        resolve({ dataUrl, base64 });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function slugifyName(text) {
+  return (text || 'photo')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'photo';
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  bytes.forEach(b => { binary += String.fromCharCode(b); });
+  return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const binary = atob(b64.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+async function githubRequest(path, options = {}) {
+  const cfg = getGhConfig();
+  if (!cfg.token) {
+    throw new Error('NO_TOKEN');
+  }
+  const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${path}`;
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': `Bearer ${cfg.token}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) {
+    const errBody = await response.json().catch(() => ({}));
+    throw new Error(errBody.message || `GitHub API error (${response.status})`);
+  }
+  return response.json();
+}
+
+async function getGithubJsonFile(filePath) {
+  const cfg = getGhConfig();
+  try {
+    const res = await githubRequest(`/contents/${filePath}?ref=${encodeURIComponent(cfg.branch)}`);
+    const parsed = JSON.parse(base64ToUtf8(res.content || ''));
+    return { data: Array.isArray(parsed) ? parsed : [], sha: res.sha };
+  } catch (err) {
+    if (String(err.message).includes('404') || String(err.message).toLowerCase().includes('not found')) {
+      return { data: [], sha: null };
+    }
+    throw err;
+  }
+}
+
+async function putGithubFile(filePath, base64Content, message, sha = null) {
+  const cfg = getGhConfig();
+  const body = {
+    message,
+    content: base64Content,
+    branch: cfg.branch
+  };
+  if (sha) body.sha = sha;
+  return githubRequest(`/contents/${filePath}`, {
+    method: 'PUT',
+    body: JSON.stringify(body)
+  });
+}
+
+function initStudioUploadActions() {
+  const form = document.getElementById('studioUploadForm');
+  const localBtn = document.getElementById('saveLocalPreviewBtn');
+  const exportBtn = document.getElementById('exportGalleriesJsonBtn');
+  const statusEl = document.getElementById('studioUploadStatus');
+  if (!form) return;
+
+  const setStatus = (msg, isError = false) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.style.color = isError ? '#ef4444' : 'var(--accent-wp)';
+  };
+
+  const buildItemsFromPending = async (useLocalDataUrl) => {
+    const client = document.getElementById('studioClientName')?.value.trim();
+    const category = document.getElementById('studioCategory')?.value || 'Photography';
+    const titlePrefix = document.getElementById('studioPhotoTitle')?.value.trim();
+    const caption = document.getElementById('studioCaption')?.value.trim();
+
+    if (!client) {
+      throw new Error('Please enter a Client / Album Name.');
+    }
+    if (studioState.pendingFiles.length === 0) {
+      throw new Error('Please select at least one image to upload.');
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const items = [];
+    for (let i = 0; i < studioState.pendingFiles.length; i++) {
+      const file = studioState.pendingFiles[i];
+      const maxDim = useLocalDataUrl ? 1200 : 1800;
+      const qual = useLocalDataUrl ? 0.78 : 0.86;
+      const optimized = await optimizeImageForUpload(file, maxDim, qual);
+      const baseTitle = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+      const title = titlePrefix
+        ? (studioState.pendingFiles.length > 1 ? `${titlePrefix} #${i + 1}` : titlePrefix)
+        : baseTitle;
+      const slug = slugifyName(`${client}-${baseTitle}`);
+      const repoImagePath = `assets/images/client-uploads/${slug}-${Date.now()}-${i + 1}.jpg`;
+
+      items.push({
+        entry: {
+          id: `gallery-${Date.now()}-${i + 1}`,
+          client,
+          category,
+          title,
+          caption: caption || `Uploaded for ${client}`,
+          image: useLocalDataUrl ? optimized.dataUrl : repoImagePath,
+          createdAt: today
+        },
+        repoImagePath,
+        base64: optimized.base64,
+        previewDataUrl: optimized.dataUrl
+      });
+    }
+    return items;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cfg = getGhConfig();
+    if (!cfg.token) {
+      setStatus('Connect your GitHub Personal Access Token first (see the GitHub Connection tab).', true);
+      switchStudioTab('github');
+      return;
+    }
+
+    const submitBtn = document.getElementById('publishToGithubBtn');
+    const origHtml = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading to GitHub...';
+
+    try {
+      const prepared = await buildItemsFromPending(false);
+      for (let i = 0; i < prepared.length; i++) {
+        setStatus(`Uploading image ${i + 1} of ${prepared.length} to GitHub...`);
+        await putGithubFile(
+          prepared[i].repoImagePath,
+          prepared[i].base64,
+          `Add client gallery image: ${prepared[i].entry.title}`
+        );
+      }
+
+      setStatus('Updating assets/data/galleries.json on GitHub...');
+      const { data: currentManifest, sha } = await getGithubJsonFile('assets/data/galleries.json');
+      const newEntries = prepared.map(p => p.entry);
+      const updatedManifest = [...newEntries, ...currentManifest];
+
+      await putGithubFile(
+        'assets/data/galleries.json',
+        utf8ToBase64(JSON.stringify(updatedManifest, null, 2) + '\n'),
+        `Publish ${newEntries.length} client gallery picture(s) for ${newEntries[0].client}`,
+        sha
+      );
+
+      // Show immediately in current browser while GitHub Pages finishes rebuilding
+      const immediateEntries = prepared.map(p => ({ ...p.entry, image: p.previewDataUrl }));
+      studioState.remoteGalleries = [...immediateEntries, ...studioState.remoteGalleries];
+      studioState.pendingFiles = [];
+      renderPendingFilePreviews();
+      form.reset();
+      renderClientGallery();
+      renderStudioLists();
+
+      setStatus('Published to GitHub! GitHub Pages will update the live site for all clients in ~1-2 minutes.');
+      showToast('Pictures uploaded and published to GitHub!', 'success');
+    } catch (err) {
+      setStatus(err.message || 'Failed to upload to GitHub.', true);
+      showToast(err.message || 'GitHub upload failed.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origHtml;
+    }
+  });
+
+  if (localBtn) {
+    localBtn.addEventListener('click', async () => {
+      try {
+        const prepared = await buildItemsFromPending(true);
+        const newEntries = prepared.map(p => p.entry);
+        studioState.localGalleries = [...newEntries, ...studioState.localGalleries];
+        if (!writeStorageJson(STORAGE_KEYS.localGalleries, studioState.localGalleries)) {
+          throw new Error('Browser storage is full—publish directly to GitHub instead.');
+        }
+        studioState.pendingFiles = [];
+        renderPendingFilePreviews();
+        form.reset();
+        renderClientGallery();
+        renderStudioLists();
+        setStatus('Saved to local preview! Use "Upload & Publish to GitHub" so clients on other devices can see them.');
+        showToast('Added to local preview gallery.', 'success');
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      downloadJsonFile('galleries.json', studioState.remoteGalleries);
+    });
+  }
+}
+
+function initStudioReviewPublisher() {
+  const form = document.getElementById('studioReviewForm');
+  const exportBtn = document.getElementById('exportReviewsJsonBtn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      downloadJsonFile('reviews.json', getAllReviews().map(({ source, ...rest }) => rest));
+    });
+  }
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('studioRevName')?.value.trim();
+    const role = document.getElementById('studioRevRole')?.value.trim() || 'Client';
+    const project = document.getElementById('studioRevProject')?.value.trim() || '';
+    const rating = Number(document.getElementById('studioRevRating')?.value) || 5;
+    const quote = document.getElementById('studioRevQuote')?.value.trim();
+
+    if (!name || !quote) return;
+
+    const reviewObj = {
+      id: `review-${Date.now()}`,
+      name,
+      role,
+      project,
+      rating,
+      quote,
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+
+    await publishReviewObjectToGithub(reviewObj);
+    form.reset();
+  });
+}
+
+async function publishReviewObjectToGithub(reviewObj) {
+  const cfg = getGhConfig();
+  if (!cfg.token) {
+    showToast('Connect your GitHub token in the GitHub Connection tab first.', 'error');
+    switchStudioTab('github');
+    return false;
+  }
+
+  try {
+    const { data: currentReviews, sha } = await getGithubJsonFile('assets/data/reviews.json');
+    const cleanReview = {
+      id: reviewObj.id,
+      name: reviewObj.name,
+      role: reviewObj.role || 'Client',
+      project: reviewObj.project || '',
+      rating: Number(reviewObj.rating) || 5,
+      quote: reviewObj.quote,
+      createdAt: reviewObj.createdAt || new Date().toISOString().slice(0, 10)
+    };
+    const updated = [cleanReview, ...currentReviews.filter(r => r.id !== cleanReview.id)];
+    await putGithubFile(
+      'assets/data/reviews.json',
+      utf8ToBase64(JSON.stringify(updated, null, 2) + '\n'),
+      `Publish client review from ${cleanReview.name}`,
+      sha
+    );
+
+    studioState.remoteReviews = updated;
+    studioState.localReviews = studioState.localReviews.filter(r => r.id !== cleanReview.id);
+    writeStorageJson(STORAGE_KEYS.localReviews, studioState.localReviews);
+    renderDynamicReviews();
+    renderStudioLists();
+    showToast('Review published to GitHub! Live in ~1-2 minutes.', 'success');
+    return true;
+  } catch (err) {
+    showToast(err.message || 'Failed to publish review to GitHub.', 'error');
+    return false;
+  }
+}
+
+function renderStudioLists() {
+  const galleryList = document.getElementById('studioGalleryManageList');
+  if (galleryList) {
+    const items = getAllGalleries();
+    galleryList.innerHTML = '';
+    if (items.length === 0) {
+      galleryList.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">No client pictures published yet.</p>';
+    } else {
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'studio-manage-row';
+
+        const thumb = document.createElement('img');
+        thumb.className = 'studio-manage-thumb';
+        thumb.src = isSafeImageSrc(item.image) ? item.image : '';
+        thumb.alt = item.title || '';
+
+        const meta = document.createElement('div');
+        meta.className = 'studio-manage-meta';
+        const strong = document.createElement('strong');
+        strong.textContent = `${item.title || 'Untitled'} (${item.client || 'Client'})`;
+        const span = document.createElement('span');
+        span.textContent = `${item.category || 'Photography'} • ${item.source === 'local' ? 'Local Preview' : 'GitHub'}`;
+        meta.appendChild(strong);
+        meta.appendChild(span);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-outline btn-sm';
+        delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+        delBtn.title = 'Remove picture';
+        delBtn.addEventListener('click', async () => {
+          if (item.source === 'local') {
+            studioState.localGalleries = studioState.localGalleries.filter(g => g.id !== item.id);
+            writeStorageJson(STORAGE_KEYS.localGalleries, studioState.localGalleries);
+            renderClientGallery();
+            renderStudioLists();
+            showToast('Removed from local preview.', 'success');
+            return;
+          }
+          const cfg = getGhConfig();
+          if (!cfg.token) {
+            showToast('Connect your GitHub token first to remove published items.', 'error');
+            switchStudioTab('github');
+            return;
+          }
+          try {
+            const { data: current, sha } = await getGithubJsonFile('assets/data/galleries.json');
+            const updated = current.filter(g => g.id !== item.id);
+            await putGithubFile(
+              'assets/data/galleries.json',
+              utf8ToBase64(JSON.stringify(updated, null, 2) + '\n'),
+              `Remove client gallery item ${item.title || item.id}`,
+              sha
+            );
+            studioState.remoteGalleries = updated;
+            renderClientGallery();
+            renderStudioLists();
+            showToast('Removed from GitHub galleries.json.', 'success');
+          } catch (err) {
+            showToast(err.message || 'Could not remove item from GitHub.', 'error');
+          }
+        });
+
+        row.appendChild(thumb);
+        row.appendChild(meta);
+        row.appendChild(delBtn);
+        galleryList.appendChild(row);
+      });
+    }
+  }
+
+  const reviewList = document.getElementById('studioReviewManageList');
+  if (reviewList) {
+    const reviews = getAllReviews();
+    reviewList.innerHTML = '';
+    if (reviews.length === 0) {
+      reviewList.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">No dynamic reviews yet.</p>';
+    } else {
+      reviews.forEach(rev => {
+        const row = document.createElement('div');
+        row.className = 'studio-manage-row';
+
+        const meta = document.createElement('div');
+        meta.className = 'studio-manage-meta';
+        const strong = document.createElement('strong');
+        strong.textContent = `${rev.name} — ${'★'.repeat(Number(rev.rating) || 5)}`;
+        const span = document.createElement('span');
+        span.textContent = `${rev.source === 'local' ? 'Pending Local' : 'Published on GitHub'} • "${rev.quote}"`;
+        meta.appendChild(strong);
+        meta.appendChild(span);
+
+        const btnWrap = document.createElement('div');
+        btnWrap.style.cssText = 'display:flex; gap:6px; flex-shrink:0;';
+
+        if (rev.source === 'local') {
+          const pubBtn = document.createElement('button');
+          pubBtn.type = 'button';
+          pubBtn.className = 'btn btn-primary btn-sm';
+          pubBtn.innerHTML = '<i class="fab fa-github"></i> Publish';
+          pubBtn.addEventListener('click', () => publishReviewObjectToGithub(rev));
+          btnWrap.appendChild(pubBtn);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-outline btn-sm';
+        delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+        delBtn.addEventListener('click', async () => {
+          if (rev.source === 'local') {
+            studioState.localReviews = studioState.localReviews.filter(r => r.id !== rev.id);
+            writeStorageJson(STORAGE_KEYS.localReviews, studioState.localReviews);
+            renderDynamicReviews();
+            renderStudioLists();
+            return;
+          }
+          const cfg = getGhConfig();
+          if (!cfg.token) {
+            showToast('Connect your GitHub token first.', 'error');
+            switchStudioTab('github');
+            return;
+          }
+          try {
+            const { data: current, sha } = await getGithubJsonFile('assets/data/reviews.json');
+            const updated = current.filter(r => r.id !== rev.id);
+            await putGithubFile(
+              'assets/data/reviews.json',
+              utf8ToBase64(JSON.stringify(updated, null, 2) + '\n'),
+              `Remove review from ${rev.name}`,
+              sha
+            );
+            studioState.remoteReviews = updated;
+            renderDynamicReviews();
+            renderStudioLists();
+            showToast('Review removed from GitHub.', 'success');
+          } catch (err) {
+            showToast(err.message || 'Failed to remove review.', 'error');
+          }
+        });
+
+        btnWrap.appendChild(delBtn);
+        row.appendChild(meta);
+        row.appendChild(btnWrap);
+        reviewList.appendChild(row);
+      });
+    }
+  }
+}
+
+function initStudioGithubSettings() {
+  const saveBtn = document.getElementById('saveGhConfigBtn');
+  const clearBtn = document.getElementById('clearGhConfigBtn');
+  const msgEl = document.getElementById('ghConnectionMsg');
+  if (!saveBtn) return;
+
+  const setMsg = (msg, isError = false) => {
+    if (!msgEl) return;
+    msgEl.textContent = msg;
+    msgEl.style.color = isError ? '#ef4444' : '#10b981';
+  };
+
+  saveBtn.addEventListener('click', async () => {
+    const owner = document.getElementById('ghOwnerInput')?.value.trim() || 'phanpop79';
+    const repo = document.getElementById('ghRepoInput')?.value.trim() || 'creative-portfolio';
+    const token = document.getElementById('ghTokenInput')?.value.trim() || '';
+
+    if (!token) {
+      setMsg('Please paste a GitHub Personal Access Token first.', true);
+      return;
+    }
+
+    writeStorageJson(STORAGE_KEYS.ghConfig, { owner, repo, branch: 'main', token });
+    setMsg('Testing connection to GitHub...');
+    try {
+      const repoInfo = await githubRequest('');
+      const canPush = repoInfo.permissions ? repoInfo.permissions.push : true;
+      if (!canPush) {
+        throw new Error('Token connected, but it does not have write (Contents) permission.');
+      }
+      updateGhStatusBadge(`Connected: ${repoInfo.full_name}`);
+      setMsg(`Connected to ${repoInfo.full_name}! You can now upload pictures and publish reviews.`);
+      showToast('GitHub connected successfully!', 'success');
+    } catch (err) {
+      updateGhStatusBadge();
+      setMsg(err.message || 'Could not verify repository access.', true);
+    }
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEYS.ghConfig);
+      const tokenInput = document.getElementById('ghTokenInput');
+      if (tokenInput) tokenInput.value = '';
+      updateGhStatusBadge();
+      setMsg('GitHub token cleared from this browser.');
+    });
+  }
+}
+
+function downloadJsonFile(filename, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
