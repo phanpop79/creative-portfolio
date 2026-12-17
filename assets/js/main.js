@@ -1124,9 +1124,25 @@ function initOwnerStudio() {
   if (openBtn) {
     openBtn.addEventListener('click', () => openStudioModal('upload'));
   }
+
+  ['navUploadLink', 'navStudioBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openStudioModal('upload');
+      });
+    }
+  });
+
   if (window.location.hash === '#studio') {
     openStudioModal('upload');
   }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#studio') {
+      openStudioModal('upload');
+    }
+  });
 
   document.querySelectorAll('.studio-tab').forEach(tab => {
     tab.addEventListener('click', () => switchStudioTab(tab.dataset.studioTab));
